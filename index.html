@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QR Code Scanner Pro - 網頁版 (支援 Mac & Windows)</title>
+  <link rel="stylesheet" href="styles.css">
+  <!-- Local offline libraries -->
+  <script src="jsQR.js"></script>
+  <script src="qrcode.min.js"></script>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header>
+      <div class="brand">
+        <div class="brand-icon">⚡</div>
+        <div>
+          <div class="brand-title">QR Code Scanner Pro</div>
+          <div class="brand-subtitle">跨平台網頁版 · 自動開啟網頁 · Mac & Windows 通用</div>
+        </div>
+      </div>
+      
+      <div class="header-controls">
+        <span class="platform-badge">🍏 Mac & 🪟 Windows 雙支援</span>
+        
+        <div class="auto-open-toggle">
+          <span style="font-size: 13px; font-weight: 600; color: #34d399;">🌐 自動開啟網頁</span>
+          <label class="toggle-switch">
+            <input type="checkbox" id="chk-auto-open" checked>
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Grid -->
+    <main class="main-grid">
+      <!-- Left Panel: Scanner Tools -->
+      <section class="card">
+        <nav class="tab-nav">
+          <button class="tab-btn active" id="tab-btn-file">📁 圖片 / 剪貼簿</button>
+          <button class="tab-btn" id="tab-btn-camera">📷 鏡頭掃描</button>
+          <button class="tab-btn" id="tab-btn-gen">✨ 產生 QR Code</button>
+        </nav>
+
+        <!-- Tab 1: Drag & Drop Zone -->
+        <div class="tab-content active" id="tab-file">
+          <div class="drop-zone" id="drop-zone">
+            <div class="drop-icon">📥</div>
+            <div class="drop-title">將 QR Code 圖片拖曳至此處</div>
+            <div class="drop-hint">
+              或點擊此處選擇圖片檔案<br>
+              支援 Mac 快捷鍵 <span class="kbd-badge">Cmd + V</span> 或 Windows <span class="kbd-badge">Ctrl + V</span> 直接貼上截圖
+            </div>
+            <button class="btn btn-primary" id="btn-select-file">📁 選擇圖片檔案</button>
+            <input type="file" id="file-input" accept="image/*" style="display: none;">
+          </div>
+        </div>
+
+        <!-- Tab 2: Camera Scan -->
+        <div class="tab-content" id="tab-camera">
+          <div class="camera-container">
+            <video id="webcam-video" autoplay playsinline></video>
+            <div class="camera-overlay">
+              <div class="reticle-box">
+                <div class="scan-line"></div>
+              </div>
+            </div>
+          </div>
+          <div style="display: flex; gap: 10px;">
+            <button class="btn btn-primary" id="btn-toggle-cam">▶ 啟動鏡頭 (Start Camera)</button>
+            <select class="form-input" id="camera-select" style="max-width: 200px; display: none;"></select>
+          </div>
+        </div>
+
+        <!-- Tab 3: QR Generator -->
+        <div class="tab-content" id="tab-gen">
+          <div class="form-group">
+            <label style="font-size: 14px; font-weight: 600;">輸入要產生 QR Code 的文字或網址：</label>
+            <input type="text" class="form-input" id="gen-input" value="https://www.google.com" placeholder="https://example.com">
+          </div>
+          <button class="btn btn-primary" id="btn-generate">✨ 產生 QR Code</button>
+
+          <div class="qr-gen-output" id="qr-gen-output">
+            <div style="color: var(--text-muted);">點擊「產生 QR Code」查看預覽</div>
+          </div>
+          <button class="btn" id="btn-download-qr" style="display: none;">💾 下載 QR Code 圖片 (PNG)</button>
+        </div>
+      </section>
+
+      <!-- Right Panel: Results & History -->
+      <section class="card result-card">
+        <!-- Toast Notification Banner -->
+        <div class="toast-banner" id="toast-banner" style="display: none;">
+          <span>🌐 已為您自動開啟網頁！</span>
+        </div>
+
+        <div class="result-header">
+          <h3 style="font-size: 16px;">📌 最新掃描結果</h3>
+          <span class="url-badge" id="url-badge" style="display: none;">🌐 網頁 (URL)</span>
+        </div>
+
+        <div class="result-text-box" id="result-text-box">
+          <span style="color: var(--text-muted);">尚未掃描到任何 QR Code...</span>
+        </div>
+
+        <div class="action-row">
+          <button class="btn btn-primary" id="btn-open-url" disabled>🌐 開啟網址</button>
+          <button class="btn" id="btn-copy-text" disabled>📋 複製文字</button>
+          <button class="btn" id="btn-search-google" disabled>🔍 Google 搜尋</button>
+        </div>
+
+        <hr style="border: none; border-top: 1px solid var(--bg-card-border); margin: 10px 0;">
+
+        <!-- History -->
+        <div style="display: flex; align-items: center; justify-content: space-between;">
+          <h3 style="font-size: 15px;">📜 歷史紀錄 (Scan History)</h3>
+          <button class="btn btn-danger" id="btn-clear-history" style="padding: 4px 10px; font-size: 12px;">🗑 清除歷史</button>
+        </div>
+
+        <div class="history-list" id="history-list">
+          <div style="color: var(--text-muted); text-align: center; padding: 20px;">尚無歷史紀錄</div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
